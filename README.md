@@ -1,46 +1,28 @@
-# TavernCrew — split the bill, keep the peace
+# TavernCrew · Who owes whom?
 
-A split-bill state machine for a tavern table, built as a Gno realm.
-Open a tab, seat your crew, record who paid what, and settle up —
-every state change lives on-chain, so the whole crew can audit the bill.
+Alice pays 60 and Bob pays 40. The tavern has its 100. Bob still owes Alice 10. TavernCrew keeps those two balances separate so everyone can check the same receipt.
 
-Built on gno.land. Written from scratch for the Gnome Tavern hackathon.
+[Original Onyx tab](https://onyx.testnets.gno.land/r/g17stqn4r64yltmyvmdwz63ml8xc80fu33svdwrn/taverncrew) · [Offline demo](demo.html) · [Realm](taverncrew.gno)
 
-## Live deployment
+The original deployment shows the dinner split. This revision adds recorder permissions, corrections and repayment tracking. It has not been deployed. Existing records lack owner and payment history fields. Use a fresh realm path for testing and review migration before any upgrade.
 
-- Testnet (Onyx): https://onyx.testnets.gno.land/r/g17stqn4r64yltmyvmdwz63ml8xc80fu33svdwrn/taverncrew
-- Realm path: `gno.land/r/g17stqn4r64yltmyvmdwz63ml8xc80fu33svdwrn/taverncrew`
-- Mainnet: deployment pending (link will be added before the deadline)
+## Try it in under a minute
 
-## How it works
+Download and open `demo.html` locally. Undo Bob’s payment. Try closing early, then add the missing 40 for Bob. Close the venue bill. Record 4 received and check that 6 remains. Record the last 6 to settle. Choose Three seats to split 101 into 34, 34 and 33.
 
-Four calls drive the whole state machine:
+![Three people splitting 101 units in the offline simulator](receipt.png)
 
-| Call | What it does |
-|---|---|
-| `OpenTab(title, total)` | Start a new bill. `total` is in the smallest unit the crew agrees on (e.g. cents). Returns the tab ID. |
-| `AddMember(tabID, name)` | Seat a crew member at an open tab. Duplicate names are rejected. |
-| `Pay(tabID, name, amount)` | Record a payment by a seated member toward the tab. |
-| `CloseTab(tabID)` | Settle the tab — refused until payments cover the total. |
+## Realm calls
 
-`Render("")` shows every tab with per-member share, paid, and balance.
-Shares are equal splits; the remainder is handed out one unit at a time
-to the first members, so shares always sum exactly to the total —
-no cent ever appears or vanishes.
+1. `OpenTab(title, total)` returns a numeric ID. Use a positive integer in one unit such as cents. All labels are public. Use aliases.
+2. `AddMember(tabID, name)` seats up to 32 people. The first seats take one extra unit each until the remainder is exhausted.
+3. `Pay(tabID, name, amount)` records a contribution. The first contribution locks the seats. `UndoPayment(tabID)` reverses the latest entry before closure. At most 128 active contributions fit on a tab. Undo and combine entries if needed.
+4. `CloseTab(tabID)` requires the exact total. It freezes contributions and matches debtors with creditors in seat order, producing at most one fewer transfer than there are seats.
+5. `RecordRepayment(tabID, line, amount)` records a partial or full repayment against a numbered line. Check the amount before recording. This action is final.
+6. `Render("")` lists the latest eight tabs with the newest receipt. `Render("1")` retrieves tab 1.
 
-## Demo (already on-chain)
+The opening caller controls edits. Members are labels. The recorder attests to payments, and the realm neither verifies external payments nor moves funds. The offline simulator uses preset seats and a separate in-memory implementation.
 
-Tab #1 "demo dinner", total 100: alice paid 60, bob paid 40, tab settled.
-Alice's balance is +10, bob's is −10 — the table shows exactly who owes whom.
+## Verification
 
-## Why on-chain
-
-Group bills die in chat threads: who paid, who still owes, did we settle?
-TavernCrew makes the tab itself the record. The state machine enforces the
-rules (no seating twice, no paying for strangers, no closing an unpaid tab),
-and Render is the receipt everyone can check.
-
-## Source
-
-- `taverncrew.gno` — the realm (single file, no dependencies beyond `strconv`)
-- `gnomod.toml` — module declaration matching the realm path
+Run `gno test .` with a compatible Gno toolchain before deployment. Local checks covered arithmetic and state changes using Go with a simulated caller, plus offline Edge interactions. Native Gno execution and identity semantics still require verification.
