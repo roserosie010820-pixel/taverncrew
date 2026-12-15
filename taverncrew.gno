@@ -219,6 +219,21 @@ func outstanding(t *Tab) int {
 	return left
 }
 
+// The original contribution difference stays fixed. Repayments reduce the
+// amount still owed without rewriting what the table paid to the venue.
+func remainingBalance(t *Tab, seat int) int {
+	balance := t.Members[seat].Paid - shareOf(t, seat)
+	for _, r := range t.Plan {
+		if r.From == seat {
+			balance += r.Received
+		}
+		if r.To == seat {
+			balance -= r.Received
+		}
+	}
+	return balance
+}
+
 // Render shows a bounded index or one complete receipt by decimal tab ID.
 func Render(path string) string {
 	key := strings.Trim(path, "/ ")
@@ -289,5 +304,17 @@ func receipt(t *Tab) string {
 	for i, r := range t.Plan {
 		s += strconv.Itoa(i+1) + ". " + t.Members[r.From].Name + " → " + t.Members[r.To].Name + " · **" + strconv.Itoa(r.Amount) + "** · received " + strconv.Itoa(r.Received) + " · left " + strconv.Itoa(r.Amount-r.Received) + "\n"
 	}
-	return s + "\nRecordRepayment(tabID, line, amount) records an off-chain payment. No funds move."
+	s += "\n### Remaining after repayments\n\nMember | Still to receive | Still to repay\n---|---:|---:\n"
+	for i, m := range t.Members {
+		balance := remainingBalance(t, i)
+		receive, repay := 0, 0
+		if balance > 0 {
+			receive = balance
+		}
+		if balance < 0 {
+			repay = -balance
+		}
+		s += m.Name + " | " + strconv.Itoa(receive) + " | " + strconv.Itoa(repay) + "\n"
+	}
+	return s + "\nRecordRepayment(tabID, line, amount) records an off-chain payment confirmed by its recipient. Contributions remain fixed. No funds move."
 }

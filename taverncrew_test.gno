@@ -16,10 +16,16 @@ func TestDinner(cur realm, t *testing.T) {
 	Pay(cross(cur), id, "Bob", 40)
 	CloseTab(cross(cur), id)
 	RecordRepayment(cross(cur), id, 1, 4)
+	if remainingBalance(&tabs[id-1], 0) != 6 || remainingBalance(&tabs[id-1], 1) != -6 {
+		t.Fatal("repayments did not reduce the remaining member balances")
+	}
 	if !strings.Contains(Render(strconv.Itoa(id)), "Bob → Alice · **10** · received 4 · left 6") {
 		t.Fatal("wrong receipt")
 	}
 	RecordRepayment(cross(cur), id, 1, 6)
+	if remainingBalance(&tabs[id-1], 0) != 0 || remainingBalance(&tabs[id-1], 1) != 0 {
+		t.Fatal("settled members have a nonzero remaining balance")
+	}
 	if !strings.Contains(Render(strconv.Itoa(id)), "Settled") || paidTotal(&tabs[id-1]) != 100 {
 		t.Fatal("wrong settlement")
 	}
@@ -118,6 +124,9 @@ func TestLifecycle(cur realm, t *testing.T) {
 	rejects(t, "unknown repayment line", func() { RecordRepayment(cross(cur), id, 0, 1) })
 	if outstanding(&tabs[id-1]) != 35 || paidTotal(&tabs[id-1]) != 101 {
 		t.Fatal("venue and repayment balances diverged")
+	}
+	if remainingBalance(&tabs[id-1], 0) != 35 || remainingBalance(&tabs[id-1], 1) != -34 || remainingBalance(&tabs[id-1], 2) != -1 {
+		t.Fatal("multi-member remaining balances are incorrect")
 	}
 }
 
