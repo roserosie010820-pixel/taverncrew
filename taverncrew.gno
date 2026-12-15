@@ -69,6 +69,9 @@ func owned(id int, who address) *Tab {
 		panic("tab not found")
 	}
 	t := &tabs[id-1]
+	if t.Owner == "" {
+		panic("legacy tab is read-only")
+	}
 	if t.Owner != who {
 		panic("only the opener may record changes")
 	}
@@ -238,6 +241,9 @@ func Render(path string) string {
 }
 
 func status(t *Tab) string {
+	if t.Owner == "" {
+		return "Legacy record · repayments unverified"
+	}
 	if !t.Closed {
 		left := t.Total - paidTotal(t)
 		if left == 0 {
@@ -252,7 +258,11 @@ func status(t *Tab) string {
 }
 
 func receipt(t *Tab) string {
-	s := "## #" + strconv.Itoa(t.ID) + " · " + t.Title + "\n\n**" + status(t) + "** · Venue paid " + strconv.Itoa(paidTotal(t)) + " / " + strconv.Itoa(t.Total) + "\n\nRecorder `" + string(t.Owner) + "` · Only this account can edit.\n\n"
+	s := "## #" + strconv.Itoa(t.ID) + " · " + t.Title + "\n\n**" + status(t) + "** · Venue paid " + strconv.Itoa(paidTotal(t)) + " / " + strconv.Itoa(t.Total) + "\n\n"
+	if t.Owner == "" {
+		return s + "Read-only archive. The original bill has no verified recorder or repayment history. Check the original receipt before settling."
+	}
+	s += "Recorder `" + string(t.Owner) + "` · Only this account can edit.\n\n"
 	if len(t.Members) == 0 {
 		return s + "Seat everyone with AddMember before recording the first payment."
 	}

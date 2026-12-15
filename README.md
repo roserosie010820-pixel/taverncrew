@@ -4,7 +4,7 @@ Alice pays 60 and Bob pays 40. The tavern has its 100. Bob still owes Alice 10. 
 
 [Original Onyx tab](https://onyx.testnets.gno.land/r/g17stqn4r64yltmyvmdwz63ml8xc80fu33svdwrn/taverncrew) · [Offline demo](demo.html) · [Realm](taverncrew.gno)
 
-The original deployment shows the dinner split. This revision adds recorder permissions, corrections and repayment tracking. It has not been deployed. Existing records lack owner and payment history fields. Use a fresh realm path for testing and review migration before any upgrade.
+The original deployment shows the dinner split. This revision adds recorder permissions, corrections and repayment tracking. It has not been deployed. Use a fresh realm path for this version. The original schema lacks the recorder and payment history. A record with an empty owner now displays a read-only archive warning. The original chain state has not been migrated.
 
 ## Try it in under a minute
 
@@ -25,4 +25,4 @@ The opening caller controls edits. Members are labels. The recorder attests to p
 
 ## Verification
 
-Run `gno test .` with a compatible Gno toolchain before deployment. Local checks covered arithmetic and state changes using Go with a simulated caller, plus offline Edge interactions. Native Gno execution and identity semantics still require verification.
+Run `gno test -v .` from this directory with Gno v1.9.0 and its matching standard library. The native suite checks the sample dinner, every three-way contribution split for totals 1 through 21, overpayments, two distinct caller identities, rollback after rejected actions, and ownerless records. Rejected cross-realm calls are checked with `revive`. The legacy fixture uses the new in-memory type with missing fields. It does not test an on-chain schema upgrade.
