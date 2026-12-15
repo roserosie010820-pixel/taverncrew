@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TavernCrew | The dinner receipt in 48 seconds</title>
+<meta name="description" content="Onyx tab 1 and a separate browser preview of partial repayments. A 48-second walkthrough with English captions.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f9f8;color:#172e28;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:0 24px 28px}header,footer{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 0}h1{margin:0;font:normal 34px/1.2 Georgia,serif}a{color:#16634f;text-underline-offset:4px}video{display:block;width:100%;aspect-ratio:16/9;background:#152921;max-height:70vh}nav{display:flex;gap:0 26px;flex-wrap:wrap;border-bottom:1px solid #bacbc5;padding:8px 0}button{font:inherit;font-size:14px;min-height:44px;color:inherit;background:none;border:none;padding:0;cursor:pointer}time{font-variant-numeric:tabular-nums;color:#087057;margin-right:8px}button:hover,button[aria-current]{text-decoration:underline;text-underline-offset:5px}a:focus-visible,button:focus-visible{outline:3px solid #bc482b}footer{font-size:14px}p{max-width:68ch;margin:0}#unavailable{padding:12px 0;color:#8f381e}@media(max-width:640px){main{padding:0 14px}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}button{text-align:left;font-size:13px}header a{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>TavernCrew</h1><a href="https://onyx.testnets.gno.land/r/g17stqn4r64yltmyvmdwz63ml8xc80fu33svdwrn/taverncrew:1">Original receipt on Onyx</a></header>
+  <video controls playsinline preload="metadata" src="TavernCrew-demo.mp4" aria-label="TavernCrew, 48 seconds with English captions" aria-describedby="notes"></video>
+  <p id="unavailable" role="status" hidden>Video unavailable here. <a href="https://github.com/roserosie010820-pixel/taverncrew/raw/0e453233d5b0a5ac44ca50fb67568cddc7ea1789/TavernCrew-demo.mp4">Download the original MP4</a></p>
+  <nav aria-label="Chapters">
+    <button data-start="3"><time>0:03</time>Onyx tab 1</button>
+    <button data-start="9"><time>0:09</time>Local preview</button>
+    <button data-start="23"><time>0:23</time>Repayments</button>
+    <button data-start="36"><time>0:36</time>Three shares</button>
+  </nav>
+  <footer><p id="notes">The venue received 100. Alice covered 60 and Bob paid 40. The original Onyx receipt shows their split. The repayment ledger runs in the browser preview.</p><a href="demo.html">Try the preview</a><a href="TavernCrew-demo.mp4" download>MP4</a></footer>
+</main>
+<script>
+const film = document.querySelector('video');
+const markers = [...document.querySelectorAll('[data-start]')];
+function failure(){document.getElementById('unavailable').hidden=false}
+film.addEventListener('error',failure);
+if(film.error) failure();
+for(const mark of markers) mark.onclick=()=>{film.currentTime=Number(mark.dataset.start);film.play().catch(()=>{if(film.error) failure()})};
+film.ontimeupdate=()=>{const here=markers.filter(mark=>film.currentTime>=Number(mark.dataset.start)).pop();for(const mark of markers) if(mark===here) mark.setAttribute('aria-current','true');else mark.removeAttribute('aria-current')};
+</script>
+</body>
+</html>
