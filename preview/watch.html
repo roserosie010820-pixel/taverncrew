@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103b34">
+<title>TavernCrew · The last 10</title>
+<meta name="description" content="A 48-second walk from the public Onyx dinner receipt to a local Gno replay. English captions.">
+<link rel="icon" href="mug.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1060px}header{min-height:76px}header a{text-decoration:none}.watch{margin:22px auto 0;max-width:min(100%,calc(148vh - 195px))}video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--hair);background:#062521}#chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:auto}#chapters button{min-width:0;display:block;text-align:left;border-radius:0;font-size:14px;font-weight:600;padding:13px 6px;border-top:2px solid #fff3d342}#chapters time{color:var(--light);font-size:12px;display:block;margin-bottom:5px}#chapters button[aria-current=true]{color:var(--gold);border-color:currentColor}#notes{color:#e1e8db;max-width:69ch;font-size:16px;line-height:1.5;margin:16px 0}header .bright{padding:10px 15px;font-weight:700;border-radius:7px;font-size:15px}header .bright:hover{color:var(--ink)}footer{border-top:1px solid var(--hair)}
+@media(max-width:740px){.watch{max-width:none}#chapters{grid-template-columns:repeat(2,1fr)}header .bright{font-size:13px;padding:9px 10px}#chapters button{font-size:14px}header{flex-wrap:nowrap}#chapters time{display:inline;margin-right:8px}.wordmark{font-size:25px}.wordmark img{width:30px}footer{padding-top:13px}}
+#spoken{color:var(--cream);background:#092e29;font-size:15px;line-height:1.45;padding:12px 15px;min-height:68px;border-left:3px solid var(--gold)}@media(min-width:850px){#spoken{display:none}}
+</style>
+</head>
+<body><div class="wrap">
+<header><a href="index.html" class="wordmark"><img src="mug.svg" width="46" height="46" alt="">TavernCrew</a><a class="bright" id="try" href="index.html">Try the ledger →</a></header>
+<section class="watch" aria-label="48-second demo">
+<video aria-label="The last 10, a 48-second walkthrough with English captions" aria-describedby="notes" src="TavernCrew-replay.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+<p id="spoken"></p>
+<nav id="chapters" aria-label="Jump to chapter">
+<button data-start="0"><time>0:00</time>Dinner for two</button>
+<button data-start="3.6"><time>0:04</time>Onyx receipt</button>
+<button data-start="11.2"><time>0:11</time>Repayments</button>
+<button data-start="26.8"><time>0:27</time>Corrections</button>
+<button data-start="33.2"><time>0:33</time>Receiver &amp; replay</button>
+</nav>
+<p id="error" role="alert" hidden>Playback failed. Open the MP4 or read the transcript below.</p>
+<p id="notes">Onyx shows the original dinner split. The browser records repayments on a local copy. The last scene shows the exported receipt running in Gno v1.9.0 with test identities.</p>
+<footer><span>Development preview · 48 seconds · English captions</span><div><a href="transcript.txt">Transcript</a><a href="TavernCrew-replay.mp4" download>MP4</a><a href="https://onyx.testnets.gno.land/r/g17stqn4r64yltmyvmdwz63ml8xc80fu33svdwrn/taverncrew" target="_blank" rel="noopener">Onyx ↗</a></div></footer>
+</section></div>
+<script>
+const movie=document.querySelector('video'), chapters=[...document.querySelectorAll('[data-start]')];
+const cues=[[0, "The tavern received 100. Why does Bob still owe Alice 10?"], [3.6, "The original Onyx receipt shows 60 and 40. Each share is 50."], [7.6, "“Settled” covers the venue. Open a local copy to track the difference."], [11.2, "Bob repays 4. Record only what Alice received."], [14.2, "Review the new balance before confirming. No funds move."], [17.4, "Both balances drop to 6. The original split stays intact."], [21, "Now record the last 6."], [23.4, "Both guests are square. What if that last entry was a mistake?"], [26.8, "Reverse the second entry without erasing it."], [29.8, "The reversal restores 6 due and keeps the original receipt."], [33.2, "Alice accepted her seat. The opener cannot confirm for her."], [36.8, "As Alice, confirm 4. Export this exact history as a Gno test."], [40.4, "The test replays the two roles and checks every balance."], [43.6, "The same receipt passes on Gno v1.9.0. No deployment or funds required."]];
+function mark(){document.getElementById('spoken').textContent=cues.filter(c=>movie.currentTime>=c[0]).at(-1)?.[1] || cues[0][1];const now=chapters.filter(b=>movie.currentTime>=Number(b.dataset.start)).at(-1);for(const b of chapters)b.setAttribute('aria-current',String(b===now));}
+function error(){document.getElementById('error').hidden=false;}
+for(const b of chapters)b.onclick=()=>{movie.currentTime=Number(b.dataset.start);movie.play().catch(()=>{if(movie.error)error()});};
+movie.addEventListener('timeupdate',mark);movie.addEventListener('error',error);if(movie.error)error();mark();
+</script></body></html>
