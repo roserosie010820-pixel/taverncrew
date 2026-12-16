@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103b34">
+<meta name="description" content="Check a real Onyx dinner receipt, then try settling the difference on a local copy. No wallet required.">
+<title>TavernCrew · The dinner ledger</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mug.svg" type="image/svg+xml">
+<script defer src="ledger.js"></script><script defer src="replay.js"></script><script defer src="art.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="wordmark"><img src="mug.svg" width="46" height="46" alt="">TavernCrew</div>
+    <nav aria-label="Ledger">
+      <button id="onyx" class="bare"><i data-icon="link"></i>Check Onyx<span class="wide"> #1</span></button>
+      <button id="tabs" class="quiet"><i data-icon="book"></i>My tabs <span id="count"></span></button>
+      <button id="new" class="bright"><i data-icon="plus"></i>New tab</button>
+    </nav>
+  </header>
+  <div id="warning" role="alert" hidden></div>
+  <main>
+    <section id="stage" aria-label="Settle this table">
+      <ol id="steps" aria-label="Progress"><li>Venue</li><li>Repayments</li><li>Settled</li></ol>
+      <div id="scene"></div>
+      <div id="action"></div>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </section>
+    <section class="paper" aria-label="Itemized receipt">
+      <div id="bill"></div>
+      <div class="tools"><button id="history"><i data-icon="clock"></i>History</button><button id="export"><i data-icon="down"></i>Receipt</button><button id="calls"><i data-icon="code"></i>Gno replay</button></div>
+    </section>
+  </main>
+  <section class="demos" aria-label="Sample bills"><span class="micro">Try a table</span><div>
+    <button data-demo="dinner">Dinner for two</button><button data-demo="three">Split 101</button><button data-demo="four">Fewer transfers</button><button data-demo="guest">Receiver signs off</button>
+  </div></section>
+  <footer><span><b>Local preview</b> <span class="dot">·</span> <span id="save"></span> <span class="dot">·</span> No funds move</span>
+  <div><a href="watch.html">48s film</a><a href="https://onyx.testnets.gno.land/r/g17stqn4r64yltmyvmdwz63ml8xc80fu33svdwrn/taverncrew" target="_blank" rel="noopener">Onyx original ↗</a><a href="https://github.com/roserosie010820-pixel/taverncrew/tree/feature/receipt-audit-1216" target="_blank" rel="noopener">Source ↗</a></div></footer>
+</div>
+<dialog id="modal" aria-labelledby="heading">
+  <div class="cap"><span class="micro" id="kicker"></span><button id="dismiss" aria-label="Close dialog"><i data-icon="x"></i></button></div>
+  <h2 id="heading"></h2>
+  <div id="body"></div>
+</dialog>
+<noscript>Enable JavaScript to open a local tab. You can also open the Onyx original below.</noscript>
+</body>
+</html>

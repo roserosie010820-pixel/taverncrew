@@ -1,0 +1,27 @@
+0:00  THE DINNER   The tavern received 100. Why does Bob still owe Alice 10?
+
+0:03  ONYX  /  READ ONLY   The original Onyx receipt shows 60 and 40. Each share is 50.
+
+0:07  ONYX  /  READ ONLY   “Settled” covers the venue. Open a local copy to track the difference.
+
+0:11  LOCAL COPY   Bob repays 4. Record only what Alice received.
+
+0:14  LOCAL COPY   Review the new balance before confirming. No funds move.
+
+0:17  LOCAL COPY   Both balances drop to 6. The original split stays intact.
+
+0:21  LOCAL COPY   Now record the last 6.
+
+0:23  LOCAL COPY   Both guests are square. What if that last entry was a mistake?
+
+0:26  CORRECTIONS   Reverse the second entry without erasing it.
+
+0:29  CORRECTIONS   The reversal restores 6 due and keeps the original receipt.
+
+0:33  ROLE SIMULATION   Alice accepted her seat. The opener cannot confirm for her.
+
+0:36  ROLE SIMULATION   As Alice, confirm 4. Export this exact history as a Gno test.
+
+0:40  DEVELOPER PREVIEW   The test replays the two roles and checks every balance.
+
+0:43  LOCAL GNO TEST   The same receipt passes on Gno v1.9.0. No deployment or funds required.
